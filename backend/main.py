@@ -179,8 +179,8 @@ def system_text():
     return text
 
 
-async def call_provider(message: str, history: List[Turn]) -> str:
-    if not cfg["api_key"] or not cfg["model_id"]:
+async def call_once(model: str, message: str, history: List[Turn]) -> str:
+    if not cfg["api_key"] or not model:
         raise HTTPException(503, "AI is not configured: set AI_API_KEY and AI_MODEL_ID")
     turns = [{"role": t.role, "content": t.content} for t in history[-20:] if t.role in ("user", "assistant")]
     turns.append({"role": "user", "content": message})
@@ -189,7 +189,7 @@ async def call_provider(message: str, history: List[Turn]) -> str:
     async with httpx.AsyncClient(timeout=60) as client:
         if provider == "gemini":
             base = cfg["base_url"] or "https://generativelanguage.googleapis.com"
-            url = f"{base}/v1beta/models/{cfg['model_id']}:generateContent"
+            url = f"{base}/v1beta/models/{model}:generateContent"
             body = {
                 "systemInstruction": {"parts": [{"text": system}]},
                 "contents": [
@@ -205,7 +205,7 @@ async def call_provider(message: str, history: List[Turn]) -> str:
             r = await client.post(
                 f"{base}/v1/messages",
                 headers={"x-api-key": cfg["api_key"], "anthropic-version": "2023-06-01"},
-                json={"model": cfg["model_id"], "max_tokens": 1024, "system": system, "messages": turns},
+                json={"model": model, "max_tokens": 1024, "system": system, "messages": turns},
             )
             r.raise_for_status()
             return "".join(b.get("text", "") for b in r.json()["content"])
@@ -214,11 +214,33 @@ async def call_provider(message: str, history: List[Turn]) -> str:
             r = await client.post(
                 f"{base}/chat/completions",
                 headers={"Authorization": f"Bearer {cfg['api_key']}"},
-                json={"model": cfg["model_id"], "messages": [{"role": "system", "content": system}] + turns},
+                json={"model": model, "messages": [{"role": "system", "content": system}] + turns},
             )
             r.raise_for_status()
             return r.json()["choices"][0]["message"]["content"]
     raise HTTPException(400, "Unknown provider: use gemini, anthropic or openai_compatible")
+
+
+async def call_provider(message: str, history: List[Turn]) -> str:
+    """AI_MODEL_ID may list several models separated by commas; the next one is tried if a model is busy or empty."""
+    models = [m.strip() for m in cfg["model_id"].split(",") if m.strip()]
+    if not cfg["api_key"] or not models:
+        raise HTTPException(503, "AI is not configured: set AI_API_KEY and AI_MODEL_ID")
+    last = None
+    for model in models:
+        try:
+            text = await call_once(model, message, history)
+            if text and text.strip():
+                return text
+        except httpx.HTTPStatusError as e:
+            last = e
+            if e.response.status_code in (401, 403):
+                raise
+        except (httpx.HTTPError, KeyError, IndexError, TypeError):
+            continue
+    if last is not None:
+        raise last
+    raise HTTPException(502, "AI returned no answer, please try again")
 
 
 @app.post("/chat")
