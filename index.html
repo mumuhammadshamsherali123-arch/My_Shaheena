@@ -73,6 +73,13 @@ button:active{transform:scale(.96)}
 footer{text-align:center;padding:20px;color:#aa9bb8;font-size:12px}
 .listen{margin-top:8px;padding:5px 12px;font-size:13px;background:#ffffff1f;border:1px solid #ffffff30}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SHAHEENA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 
 <body>
@@ -368,6 +375,8 @@ function saveName(){
  alert("آپ کا نام محفوظ ہوگیا۔ ❤️");
 }
 
+
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
 </body>
 </html>
