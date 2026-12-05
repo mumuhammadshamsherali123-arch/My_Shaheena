@@ -217,9 +217,33 @@ function getReply(message){
  return name+"، آپ کی بات میں سمجھ رہی ہوں۔ ❤️ مزید بتائیے، میں آپ کی بات توجہ سے سننا چاہتی ہوں۔";
 }
 
-function sendMessage(){
+const BACKEND_URL="https://my-shaheena.onrender.com";
+let history=[];
+let busy=false;
+
+async function askBackend(message){
+ const ctl=new AbortController();
+ const timer=setTimeout(()=>ctl.abort(),70000);
+ try{
+  const r=await fetch(BACKEND_URL+"/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:message,history:history.slice(-12)}),
+   signal:ctl.signal
+  });
+  if(!r.ok)throw new Error("status "+r.status);
+  const j=await r.json();
+  if(!j.reply)throw new Error("empty");
+  return j.reply;
+ }finally{
+  clearTimeout(timer);
+ }
+}
+
+async function sendMessage(){
  let message=input.value.trim();
- if(!message)return;
+ if(!message||busy)return;
+ busy=true;
 
  addMessage(message,"user");
  input.value="";
@@ -228,13 +252,20 @@ function sendMessage(){
  typing.className="typing";
  typing.textContent="شاہینہ جواب لکھ رہی ہے...";
  chat.appendChild(typing);
+ chat.scrollTop=chat.scrollHeight;
 
- setTimeout(()=>{
-  typing.remove();
-  let reply=getReply(message);
-  addMessage(reply,"bot");
-  speak(reply);
- },700);
+ let reply;
+ try{
+  reply=await askBackend(message);
+  history.push({role:"user",content:message},{role:"assistant",content:reply});
+ }catch(err){
+  reply=getReply(message);
+ }
+
+ typing.remove();
+ addMessage(reply,"bot");
+ speak(reply);
+ busy=false;
 }
 
 input.addEventListener("keydown",function(e){
@@ -280,7 +311,7 @@ function toggleSound(){
 
 function clearChat(){
  if(!confirm("کیا آپ پوری گفتگو صاف کرنا چاہتے ہیں؟"))return;
- chat.innerHTML="";
+ chat.innerHTML="";history=[];
  addMessage("السلام علیکم! ❤️ میں شاہینہ ہوں۔ دوبارہ گفتگو شروع کرتے ہیں۔","bot");
 }
 
