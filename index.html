@@ -71,6 +71,7 @@ button:active{transform:scale(.96)}
 .small{font-size:12px;color:#c4b5d0;text-align:center;line-height:1.8}
 .settings input{width:100%;margin-top:8px}
 footer{text-align:center;padding:20px;color:#aa9bb8;font-size:12px}
+.listen{margin-top:8px;padding:5px 12px;font-size:13px;background:#ffffff1f;border:1px solid #ffffff30}
 </style>
 </head>
 
@@ -156,19 +157,65 @@ function addMessage(message,type){
  const div=document.createElement("div");
  div.className="message "+type;
  div.textContent=message;
+ if(type==="bot"){
+  const b=document.createElement("button");
+  b.className="listen";
+  b.textContent="🔊 سنیں";
+  b.onclick=function(){speak(message,true);};
+  div.appendChild(document.createElement("br"));
+  div.appendChild(b);
+ }
  chat.appendChild(div);
  chat.scrollTop=chat.scrollHeight;
 }
 
-function speak(text){
- if(!soundOn || !("speechSynthesis" in window))return;
+let voiceWarned=false;
 
+function scriptOf(t){
+ if(/[\u0900-\u097F]/.test(t))return "hi";
+ if(/[\u0600-\u06FF]/.test(t))return "ur";
+ return "en";
+}
+
+function findVoice(lang){
+ const vs=speechSynthesis.getVoices()||[];
+ const prefs=lang==="ur"?["ur","ar"]:lang==="hi"?["hi"]:["en"];
+ for(const p of prefs){
+  const v=vs.find(x=>x.lang&&x.lang.toLowerCase().replace("_","-").startsWith(p));
+  if(v)return v;
+ }
+ return null;
+}
+
+function speak(text,force){
+ if((!soundOn&&!force)||!("speechSynthesis" in window))return;
  speechSynthesis.cancel();
- let speech=new SpeechSynthesisUtterance(text);
- speech.lang="ur-PK";
- speech.rate=0.88;
- speech.pitch=1.1;
- speechSynthesis.speak(speech);
+ const clean=text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").trim();
+ if(!clean)return;
+ const lang=scriptOf(clean);
+ const voice=findVoice(lang);
+ const loaded=(speechSynthesis.getVoices()||[]).length>0;
+ if(!voice&&loaded&&lang!=="en"){
+  if(!voiceWarned){
+   voiceWarned=true;
+   addMessage("آپ کے فون میں "+(lang==="ur"?"اردو":"ہندی")+" آواز نہیں ملی۔ فون کی Settings میں Text-to-speech کھول کر اس زبان کی آواز انسٹال کریں۔","bot");
+  }
+  return;
+ }
+ const parts=clean.match(/[^۔.!؟?\n]+[۔.!؟?\n]*/g)||[clean];
+ parts.forEach(function(p){
+  const u=new SpeechSynthesisUtterance(p.trim());
+  if(voice){u.voice=voice;u.lang=voice.lang;}
+  else{u.lang=lang==="ur"?"ur-PK":lang==="hi"?"hi-IN":"en-US";}
+  u.rate=0.9;
+  u.pitch=1.05;
+  speechSynthesis.speak(u);
+ });
+}
+
+if("speechSynthesis" in window){
+ speechSynthesis.getVoices();
+ speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
 }
 
 function getReply(message){
