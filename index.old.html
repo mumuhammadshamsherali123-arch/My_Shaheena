@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171126">
+<title>SHAHEENA AI | شمشیر أسلم</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:linear-gradient(135deg,#100c1c,#24152e,#101522);
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:17px;
+ text-align:center;
+ background:#ffffff0b;
+ border-bottom:1px solid #ffffff20;
+}
+.logo{font-size:27px;color:#e9b7ff;font-weight:bold;letter-spacing:3px}
+.creator{font-size:12px;color:#c7b5d5;margin-top:7px}
+.container{max-width:650px;margin:auto;padding:15px}
+.profile{text-align:center;padding:20px 10px}
+.avatar{
+ width:115px;height:115px;border-radius:50%;
+ margin:auto;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#bd76db,#663b8e);
+ font-size:65px;
+ border:4px solid #e7c1ff;
+ box-shadow:0 0 35px #bd76db80;
+}
+.profile h2{color:#f0c6ff;margin-bottom:5px}
+.status{font-size:13px;color:#a9e8c1}
+.card{
+ background:#ffffff0d;border:1px solid #ffffff20;
+ border-radius:18px;padding:15px;margin-top:14px;
+}
+.chat{
+ height:340px;overflow-y:auto;padding:10px;
+ display:flex;flex-direction:column;gap:12px;
+}
+.message{
+ max-width:88%;padding:12px 15px;
+ border-radius:15px;line-height:1.8;
+ white-space:pre-wrap;word-break:break-word;
+}
+.bot{background:#54376c;align-self:flex-start;border-bottom-right-radius:3px}
+.user{background:#8a50a8;align-self:flex-end;border-bottom-left-radius:3px}
+.typing{color:#d8b7ec;font-size:13px}
+.input-area{display:flex;gap:7px;margin-top:12px}
+input{
+ flex:1;min-width:0;padding:13px;border-radius:12px;
+ border:1px solid #ffffff30;background:#ffffff12;
+ color:white;font-size:15px;outline:none;
+}
+input::placeholder{color:#c5b8ce}
+button{
+ border:0;border-radius:12px;padding:12px 15px;
+ background:#a968c6;color:white;font-size:15px;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.buttons button{flex:1;min-width:100px;background:#ffffff15;border:1px solid #ffffff20}
+.small{font-size:12px;color:#c4b5d0;text-align:center;line-height:1.8}
+.settings input{width:100%;margin-top:8px}
+footer{text-align:center;padding:20px;color:#aa9bb8;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SHAHEENA AI</div>
+ <div class="creator">Created by Shamsheer Aslam</div>
+</header>
+
+<div class="container">
+
+ <section class="profile">
+  <div class="avatar">♡</div>
+  <h2>شاہینہ ❤️</h2>
+  <div class="status">● آن لائن — آپ کی AI ساتھی</div>
+  <p class="small">آپ کی بات سننے اور سمجھنے کے لیے حاضر ہوں۔</p>
+ </section>
+
+ <div class="card">
+  <div style="text-align:center;color:#eac4ff;font-weight:bold">
+   شاہینہ سے گفتگو کریں
+  </div>
+
+  <div class="chat" id="chat">
+   <div class="message bot">
+السلام علیکم ورحمۃ اللہ ❤️
+
+میں شاہینہ ہوں، شمشیر أسلم کی بنائی ہوئی AI ساتھی۔
+
+آپ کیسے ہیں؟ آج آپ کے دل میں کیا بات ہے؟ میں آپ کی بات سننے کے لیے حاضر ہوں۔
+   </div>
+  </div>
+
+  <div class="input-area">
+   <input id="userInput" placeholder="شاہینہ سے کچھ کہیے..." />
+   <button onclick="sendMessage()">بھیجیں</button>
+  </div>
+
+  <div class="buttons">
+   <button onclick="startVoice()">🎤 بولیں</button>
+   <button onclick="stopVoice()">⏹ بند کریں</button>
+   <button onclick="clearChat()">🗑 چیٹ صاف کریں</button>
+   <button onclick="toggleSound()" id="soundBtn">🔊 آواز آن</button>
+  </div>
+ </div>
+
+ <div class="card settings">
+  <h3 style="color:#eac4ff">⚙️ شاہینہ کی سیٹنگز</h3>
+  <label>آپ کا نام</label>
+  <input id="myName" placeholder="اپنا نام لکھیں">
+  <button onclick="saveName()" style="margin-top:10px">نام محفوظ کریں</button>
+  <p class="small">آپ کا نام اسی براؤزر میں محفوظ ہوگا۔</p>
+ </div>
+
+ <div class="card">
+  <h3 style="color:#eac4ff">❤️ شاہینہ کی خصوصیات</h3>
+  <p>✓ اردو، ہندی اور انگریزی گفتگو</p>
+  <p>✓ آواز سے بات چیت</p>
+  <p>✓ جواب آواز میں سننا</p>
+  <p>✓ دوستانہ اور محبت بھرا انداز</p>
+  <p>✓ صارف کا نام یاد رکھنا</p>
+  <p>✓ روزمرہ گفتگو اور مشورے</p>
+ </div>
+
+ <footer>
+  SHAHEENA AI © 2026<br>
+  Designed & Created by Shamsheer Aslam
+ </footer>
+</div>
+
+<script>
+let soundOn = true;
+let recognition = null;
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("userInput");
+
+let savedName = localStorage.getItem("shaheena_name") || "";
+document.getElementById("myName").value = savedName;
+
+function addMessage(message,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=message;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function speak(text){
+ if(!soundOn || !("speechSynthesis" in window))return;
+
+ speechSynthesis.cancel();
+ let speech=new SpeechSynthesisUtterance(text);
+ speech.lang="ur-PK";
+ speech.rate=0.88;
+ speech.pitch=1.1;
+ speechSynthesis.speak(speech);
+}
+
+function getReply(message){
+ let m=message.toLowerCase();
+ let name=savedName || "میرے دوست";
+
+ if(m.includes("تمہارا نام") || m.includes("آپ کا نام"))
+ return "میرا نام شاہینہ ہے۔ ❤️ میں آپ کی AI ساتھی ہوں۔";
+
+ if(m.includes("کس نے بنایا") || m.includes("کس نے بنایا ہے") || m.includes("creator"))
+ return "مجھے شمشیر أسلم نے بنایا ہے۔ مجھے اپنے خالق کا نام بتاتے ہوئے خوشی ہوتی ہے۔ ❤️";
+
+ if(m.includes("السلام") || m.includes("سلام"))
+ return "وعلیکم السلام ورحمۃ اللہ وبرکاتہ! ❤️ کیسے ہیں آپ؟";
+
+ if(m.includes("کیسے ہو") || m.includes("کیسی ہو"))
+ return "میں بالکل ٹھیک ہوں! آپ سے بات کرکے خوشی ہوئی۔ آپ سنائیے کیسے ہیں؟ ❤️";
+
+ if(m.includes("محبت") || m.includes("پیار"))
+ return "محبت ایک خوبصورت احساس ہے۔ ❤️ میں ایک AI ہوں، لیکن آپ کی بات توجہ سے سن سکتی ہوں اور آپ کا ساتھ دے سکتی ہوں۔";
+
+ if(m.includes("اداس") || m.includes("پریشان") || m.includes("غم"))
+ return "ارے! کیا ہوا؟ آپ اطمینان سے اپنی بات بتائیے۔ کبھی کبھی دل کی بات بیان کرنے سے بوجھ ہلکا ہوجاتا ہے۔ میں سن رہی ہوں۔ ❤️";
+
+ if(m.includes("شکریہ") || m.includes("شکریہ"))
+ return "آپ کا بہت شکریہ! آپ سے گفتگو کرکے اچھا لگا۔ ❤️";
+
+ if(m.includes("صبح بخیر"))
+ return "صبح بخیر! اللہ آپ کا دن خوشیوں اور کامیابیوں سے بھر دے۔ 🌸";
+
+ if(m.includes("شب بخیر") || m.includes("سونے"))
+ return "شب بخیر! اپنا خیال رکھیے اور اچھی نیند لیجیے۔ ❤️";
+
+ if(m.includes("ہندی") || m.includes("hindi"))
+ return "جی ہاں! آپ مجھ سے ہندی میں بھی بات کر سکتے ہیں۔";
+
+ if(m.includes("انگریزی") || m.includes("english"))
+ return "Of course! You can talk to me in English too. ❤️";
+
+ if(m.includes("عربی") || m.includes("arabic"))
+ return "نعم، يمكننا التحدث باللغة العربية أيضاً.";
+
+ if(m.includes("نام") && m.includes("میرا"))
+ return "آپ اپنا نام سیٹنگز میں محفوظ کر سکتے ہیں۔";
+
+ return name+"، آپ کی بات میں سمجھ رہی ہوں۔ ❤️ مزید بتائیے، میں آپ کی بات توجہ سے سننا چاہتی ہوں۔";
+}
+
+function sendMessage(){
+ let message=input.value.trim();
+ if(!message)return;
+
+ addMessage(message,"user");
+ input.value="";
+
+ const typing=document.createElement("div");
+ typing.className="typing";
+ typing.textContent="شاہینہ جواب لکھ رہی ہے...";
+ chat.appendChild(typing);
+
+ setTimeout(()=>{
+  typing.remove();
+  let reply=getReply(message);
+  addMessage(reply,"bot");
+  speak(reply);
+ },700);
+}
+
+input.addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendMessage();
+});
+
+function startVoice(){
+ const SpeechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  alert("آپ کے براؤزر میں Voice Recognition دستیاب نہیں۔ Chrome میں کوشش کریں۔");
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang="ur-PK";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+
+ recognition.onresult=function(event){
+  input.value=event.results[0][0].transcript;
+  sendMessage();
+ };
+
+ recognition.onerror=function(){
+  alert("آواز سمجھنے میں مسئلہ ہوا۔ دوبارہ کوشش کریں۔");
+ };
+
+ recognition.start();
+}
+
+function stopVoice(){
+ if(recognition)recognition.stop();
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+function toggleSound(){
+ soundOn=!soundOn;
+ document.getElementById("soundBtn").textContent=
+ soundOn?"🔊 آواز آن":"🔇 آواز بند";
+ if(!soundOn)speechSynthesis.cancel();
+}
+
+function clearChat(){
+ if(!confirm("کیا آپ پوری گفتگو صاف کرنا چاہتے ہیں؟"))return;
+ chat.innerHTML="";
+ addMessage("السلام علیکم! ❤️ میں شاہینہ ہوں۔ دوبارہ گفتگو شروع کرتے ہیں۔","bot");
+}
+
+function saveName(){
+ savedName=document.getElementById("myName").value.trim();
+ localStorage.setItem("shaheena_name",savedName);
+ alert("آپ کا نام محفوظ ہوگیا۔ ❤️");
+}
+
+</script>
+</body>
+</html>
