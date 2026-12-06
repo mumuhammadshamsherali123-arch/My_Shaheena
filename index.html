@@ -1,78 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171126">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a3524">
 <title>SHAHEENA AI | شمشیر أسلم</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:linear-gradient(135deg,#100c1c,#24152e,#101522);
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-header{
- padding:17px;
- text-align:center;
- background:#ffffff0b;
- border-bottom:1px solid #ffffff20;
-}
-.logo{font-size:27px;color:#e9b7ff;font-weight:bold;letter-spacing:3px}
-.creator{font-size:12px;color:#c7b5d5;margin-top:7px}
-.container{max-width:650px;margin:auto;padding:15px}
-.profile{text-align:center;padding:20px 10px}
-.avatar{
- width:115px;height:115px;border-radius:50%;
- margin:auto;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(135deg,#bd76db,#663b8e);
- font-size:65px;
- border:4px solid #e7c1ff;
- box-shadow:0 0 35px #bd76db80;
-}
-.profile h2{color:#f0c6ff;margin-bottom:5px}
-.status{font-size:13px;color:#a9e8c1}
-.card{
- background:#ffffff0d;border:1px solid #ffffff20;
- border-radius:18px;padding:15px;margin-top:14px;
-}
-.chat{
- height:340px;overflow-y:auto;padding:10px;
- display:flex;flex-direction:column;gap:12px;
-}
-.message{
- max-width:88%;padding:12px 15px;
- border-radius:15px;line-height:1.8;
- white-space:pre-wrap;word-break:break-word;
-}
-.bot{background:#54376c;align-self:flex-start;border-bottom-right-radius:3px}
-.user{background:#8a50a8;align-self:flex-end;border-bottom-left-radius:3px}
-.typing{color:#d8b7ec;font-size:13px}
-.input-area{display:flex;gap:7px;margin-top:12px}
-input{
- flex:1;min-width:0;padding:13px;border-radius:12px;
- border:1px solid #ffffff30;background:#ffffff12;
- color:white;font-size:15px;outline:none;
-}
-input::placeholder{color:#c5b8ce}
-button{
- border:0;border-radius:12px;padding:12px 15px;
- background:#a968c6;color:white;font-size:15px;
- cursor:pointer;
-}
-button:active{transform:scale(.96)}
-.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.buttons button{flex:1;min-width:100px;background:#ffffff15;border:1px solid #ffffff20}
-.small{font-size:12px;color:#c4b5d0;text-align:center;line-height:1.8}
-.settings input{width:100%;margin-top:8px}
-footer{text-align:center;padding:20px;color:#aa9bb8;font-size:12px}
-.listen{margin-top:8px;padding:5px 12px;font-size:13px;background:#ffffff1f;border:1px solid #ffffff30}
-</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -80,303 +12,473 @@ footer{text-align:center;padding:20px;color:#aa9bb8;font-size:12px}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SHAHEENA">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+ --bg:#07281b;--bg2:#0d3d2a;--card:#0f4a33;--card2:#14583d;
+ --gold:#e2bd62;--gold2:#a8842f;--cream:#f6ecd2;--ink:#1b2a21;
+ --txt:#f6f1df;--mut:#b9cfc2;--bot:#fbf6e6;--botink:#1b2a21;--me:#cdeeb0;
+}
+body.light{--bg:#f3ecd6;--bg2:#fbf6e6;--card:#fffaf0;--card2:#f1e6c4;--txt:#16301f;--mut:#58705f;--bot:#ffffff;--me:#cdeeb0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#031a11;color:var(--txt);font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu",Tahoma,Arial,sans-serif;overscroll-behavior:none}
+#app{position:relative;max-width:480px;height:100dvh;margin:auto;overflow:hidden;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%);box-shadow:0 0 40px #000a}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.screen.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+button:active{transform:scale(.96)}
+.gold{color:var(--gold)}
+.goldborder{border:1.5px solid var(--gold);box-shadow:inset 0 0 0 1px #0006,0 0 12px #e2bd6233}
+
+/* splash */
+#splash{background:#031a11;align-items:center;justify-content:flex-start}
+#splash .hero{width:100%;height:50%;display:grid;place-items:center;background:radial-gradient(circle at 70% 20%,#14507a,#071c33 70%);-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+#splash .hero svg{height:92%;aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);overflow:hidden}
+#splash h1{margin:-28px 0 0;font-family:Georgia,serif;font-size:44px;color:var(--gold);letter-spacing:1px;text-shadow:0 2px 8px #000a}
+#splash .tag{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-size:18px;margin-top:4px}
+#splash .sub{color:#fff;font-size:20px;margin-top:10px}
+.bar{width:68%;height:12px;border-radius:9px;border:1.5px solid var(--gold);margin-top:22px;overflow:hidden;background:#0006}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a13b,#f3d98a);animation:load 1.9s ease-out forwards}
+@keyframes load{to{width:100%}}
+#splash .bis{position:absolute;bottom:20px;color:var(--gold);font-size:18px}
+
+/* topbar */
+.top{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.top .t{flex:1;text-align:center;font-size:20px;font-weight:bold}
+.icbtn{width:40px;height:40px;border-radius:50%;background:#ffffff14;font-size:20px;display:grid;place-items:center;color:var(--gold)}
+.body{flex:1;overflow-y:auto;padding:4px 14px 14px;min-height:0}
+
+/* home */
+.brand{text-align:center}
+.brand .crown{font-size:26px;line-height:1}
+.brand h2{margin:0;font-family:Georgia,serif;font-size:31px;color:var(--gold);letter-spacing:1px}
+.brand p{margin:2px 0 0;font-family:Georgia,serif;font-size:15px;color:var(--cream)}
+.hello{display:flex;align-items:center;gap:12px;margin:14px 0;padding:10px 12px;border-radius:26px;background:linear-gradient(135deg,#fbf2d3,#e9d8a0);color:var(--ink);cursor:pointer}
+.hello svg{width:84px;height:84px;border-radius:22px;border:2px solid var(--gold2);flex:none;overflow:hidden}
+.hello b{display:block;font-size:17px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{aspect-ratio:1/1.02;border-radius:20px;background:linear-gradient(160deg,var(--card2),var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:15px;color:var(--txt)}
+.tile span{font-size:34px;line-height:1}
+.hadith{margin:14px 0 4px;padding:10px 12px;border-radius:18px;background:linear-gradient(135deg,#f6ecc6,#e4cf8c);color:#3b2d0b;text-align:center;line-height:1.8}
+.hadith b{display:block;font-size:17px}
+.nav{align-self:stretch;width:100%;display:flex;background:#031f14;border-top:1.5px solid var(--gold2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+body.light .nav{background:#0d3d2a}
+.nav button{flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mut);font-size:13px;padding:4px 0}
+.nav button span{font-size:23px}
+.nav button.on{color:var(--gold)}
+
+/* chat */
+.chathead{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#031f14;border-bottom:1px solid var(--gold2)}
+.chathead svg{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);flex:none;overflow:hidden}
+.chathead b{display:block;font-family:Georgia,serif;color:var(--gold);font-size:17px;letter-spacing:.5px}
+.chathead small{color:#7ee2a0;font-size:12px}
+#msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;min-height:0;background:linear-gradient(#f6efd6cc,#efe5c3cc),#e9dfbb;color:var(--botink)}
+body:not(.light) #msgs{background:linear-gradient(#f9f3dd,#efe6c6)}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;line-height:1.9;font-size:16px;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 3px #0003}
+.m.bot{align-self:flex-start;background:var(--bot);border-bottom-right-radius:4px;color:var(--botink)}
+.m.user{align-self:flex-end;background:var(--me);border-bottom-left-radius:4px;color:#17341b}
+.m .acts{display:flex;gap:8px;margin-top:6px}
+.m .acts button{background:#0f4a331a;color:#0f4a33;border-radius:12px;padding:3px 10px;font-size:13px}
+.m .acts button.fav{color:#b8860b}
+.typing{align-self:flex-start;color:#4b6a55;font-size:13px}
+.chips{display:flex;gap:8px;padding:8px 10px;overflow-x:auto;background:#efe6c6}
+.chips button{flex:none;background:#fffaf0;color:#14472f;border-radius:20px;padding:7px 16px;font-size:14px;border:1px solid #d6c27a}
+.composer{display:flex;gap:8px;align-items:center;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#efe6c6}
+.composer input{flex:1;min-width:0;border:1.5px solid #d6c27a;border-radius:26px;padding:12px 16px;font-size:16px;background:#fffdf5;color:#1b2a21;outline:none;font-family:inherit}
+.send{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#18714b,#0c4d33);border:2px solid var(--gold);font-size:20px;color:#fff}
+.mic2{width:44px;height:44px;border-radius:50%;background:#0f4a3322;font-size:20px;color:#0f4a33}
+
+/* list screens */
+.row{display:flex;align-items:center;gap:12px;padding:14px 14px;margin-bottom:10px;border-radius:18px;background:linear-gradient(135deg,#fbf2d3,#ead9a3);color:var(--ink);font-size:17px;width:100%;text-align:right}
+.row .ic{font-size:26px;width:36px;text-align:center}
+.row .chev{margin-inline-start:auto;font-size:18px;color:#7a6a2c}
+.row .sub{display:block;font-size:12px;color:#6a6a4a}
+.search{width:100%;padding:12px 16px;border-radius:26px;border:0;background:#fbf2d3;color:var(--ink);font-size:16px;margin-bottom:12px;outline:none;font-family:inherit}
+.book{display:flex;align-items:center;gap:12px;margin-bottom:10px;padding:10px 14px;background:linear-gradient(135deg,#fbf2d3,#ead9a3);color:var(--ink);border-radius:16px;width:100%;font-size:18px;text-align:right}
+.cover{width:42px;height:56px;border-radius:5px;background:linear-gradient(135deg,#1e3a6b,#0d1f45);border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:11px;flex:none}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;line-height:2}
+.note{font-size:12.5px;color:var(--mut);text-align:center;margin:8px 0;line-height:1.8}
+
+/* voice */
+#voice{align-items:center}
+#voice .body{width:100%;display:flex;flex-direction:column;align-items:center}
+.micwrap{margin-top:18px;width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0a3b27,#052416);border:5px solid #38ff7a;box-shadow:0 0 34px #38ff7a88,inset 0 0 24px #38ff7a55;font-size:84px;color:#eafff0;transition:.2s}
+.micwrap.rec{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 60px #38ff7a,inset 0 0 30px #38ff7a99;transform:scale(1.04)}}
+.wave{display:flex;align-items:center;gap:4px;height:56px;margin:16px 0}
+.wave i{width:5px;height:8px;border-radius:3px;background:linear-gradient(#ff5ad8,#3cffd0);transition:height .12s}
+.vtitle{font-size:20px;color:var(--cream);margin-top:8px}
+.bubble{width:100%;margin-top:10px;padding:12px 14px;border-radius:16px;background:#ffffff14;line-height:1.9;min-height:46px;white-space:pre-wrap}
+.bubble.r{background:var(--bot);color:var(--botink)}
+.stopbtn{margin-top:14px;padding:12px 38px;border-radius:30px;border:2px solid var(--gold);background:#052416;color:var(--cream);font-size:18px}
+
+/* profile */
+.pavatar{width:132px;height:132px;border-radius:50%;overflow:hidden;border:4px solid var(--gold);box-shadow:0 0 28px #e2bd6277;display:block;margin:6px auto 0}
+.pname{text-align:center;font-family:Georgia,serif;color:var(--gold);font-size:25px;margin:8px 0 0}
+.psub{text-align:center;color:var(--cream);font-size:13px;margin-bottom:14px}
+.field{background:linear-gradient(135deg,#fbf2d3,#ead9a3);color:var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.field label{display:block;font-size:14px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #cdb86d;background:#fffdf5;font-size:16px;font-family:inherit;color:#1b2a21}
+.field .save{margin-top:8px;padding:9px 20px;border-radius:12px;background:#0f6240;color:#fff;font-size:15px}
+.sw{display:flex;align-items:center;justify-content:space-between}
+.tg{width:54px;height:30px;border-radius:20px;background:#9aa;position:relative;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:#0f9a5e}
+.tg.on::after{inset-inline-start:27px}
+.foot{text-align:center;color:var(--mut);font-size:12px;line-height:1.9;margin:14px 0 4px}
+#toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:86%;text-align:center;line-height:1.7}
+#toast.on{opacity:1}
+</style>
 </head>
-
 <body>
+<div id="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b7a4e"/><stop offset="1" stop-color="#0a3b27"/></linearGradient>
+<radialGradient id="sk" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffe3cf"/><stop offset="1" stop-color="#f3bf9f"/></radialGradient>
+<symbol id="av" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0a2a46"/><circle cx="80" cy="18" r="9" fill="#f7e08a"/><circle cx="84" cy="15" r="8" fill="#0a2a46"/>
+<path d="M0 100V80h12a8 8 0 0 1 16 0h8v20z" fill="#c9a24a" opacity=".35"/>
+<path d="M50 8C28 8 17 26 17 48c0 14-4 30-10 52h86c-6-22-10-38-10-52C83 26 72 8 50 8z" fill="url(#gg)" stroke="#e2bd62" stroke-width="1.2"/>
+<ellipse cx="50" cy="46" rx="22" ry="27" fill="#0b2d20"/><ellipse cx="50" cy="48" rx="18" ry="22" fill="url(#sk)"/>
+<path d="M38 40q5-3 9 0M53 40q5-3 9 0" stroke="#3a2418" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="42.5" cy="46" rx="3.2" ry="2.2" fill="#fff"/><ellipse cx="57.5" cy="46" rx="3.2" ry="2.2" fill="#fff"/>
+<circle cx="42.5" cy="46" r="1.7" fill="#5a3a1a"/><circle cx="57.5" cy="46" r="1.7" fill="#5a3a1a"/>
+<path d="M39 44.5q3.5-2.5 7 0M54 44.5q3.5-2.5 7 0" stroke="#1d1209" stroke-width="1.1" fill="none"/>
+<path d="M50 49v6q-2 1.5-3 .5" stroke="#d99a7c" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M44 60q6 5 12 0" stroke="#d1475b" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="38" cy="55" r="3.2" fill="#ff9aa2" opacity=".35"/><circle cx="62" cy="55" r="3.2" fill="#ff9aa2" opacity=".35"/>
+<path d="M33 30q17-14 34 0" stroke="#e2bd62" stroke-width="1.6" fill="none"/><circle cx="50" cy="22.5" r="2" fill="#35d3c8"/>
+<path d="M20 100q4-18 14-24M80 100q-4-18-14-24" stroke="#e2bd62" stroke-width="1" fill="none"/></symbol></defs></svg>
 
-<header>
- <div class="logo">SHAHEENA AI</div>
- <div class="creator">Created by Shamsheer Aslam</div>
-</header>
+<!-- SPLASH -->
+<section class="screen on" id="splash">
+ <div class="hero"><svg viewBox="0 0 100 100"><use href="#av"/></svg></div>
+ <h1>SHAHEENA AI</h1>
+ <div class="tag">Your Islamic AI Assistant</div>
+ <div class="sub">علم · رہنمائی · تعاون</div>
+ <div class="bar"><i></i></div>
+ <div style="font-size:13px;margin-top:6px;color:#fff">Loading...</div>
+ <div class="bis">﴿ بسم اللہ الرحمن الرحیم ﴾</div>
+</section>
 
-<div class="container">
-
- <section class="profile">
-  <div class="avatar">♡</div>
-  <h2>شاہینہ ❤️</h2>
-  <div class="status">● آن لائن — آپ کی AI ساتھی</div>
-  <p class="small">آپ کی بات سننے اور سمجھنے کے لیے حاضر ہوں۔</p>
- </section>
-
- <div class="card">
-  <div style="text-align:center;color:#eac4ff;font-weight:bold">
-   شاہینہ سے گفتگو کریں
-  </div>
-
-  <div class="chat" id="chat">
-   <div class="message bot">
-السلام علیکم ورحمۃ اللہ ❤️
-
-میں شاہینہ ہوں، شمشیر أسلم کی بنائی ہوئی AI ساتھی۔
-
-آپ کیسے ہیں؟ آج آپ کے دل میں کیا بات ہے؟ میں آپ کی بات سننے کے لیے حاضر ہوں۔
-   </div>
-  </div>
-
-  <div class="input-area">
-   <input id="userInput" placeholder="شاہینہ سے کچھ کہیے..." />
-   <button onclick="sendMessage()">بھیجیں</button>
-  </div>
-
-  <div class="buttons">
-   <button onclick="startVoice()">🎤 بولیں</button>
-   <button onclick="stopVoice()">⏹ بند کریں</button>
-   <button onclick="clearChat()">🗑 چیٹ صاف کریں</button>
-   <button onclick="toggleSound()" id="soundBtn">🔊 آواز آن</button>
-  </div>
+<!-- HOME -->
+<section class="screen" id="home">
+ <div class="top">
+  <button class="icbtn" onclick="go('more')" aria-label="مینو">☰</button>
+  <div class="brand" style="flex:1"><div class="crown">👑</div><h2>SHAHEENA AI</h2><p>Islamic Learning Hub</p></div>
+  <button class="icbtn" onclick="toast('کوئی نئی اطلاع نہیں')" aria-label="اطلاعات">🔔</button>
  </div>
-
- <div class="card settings">
-  <h3 style="color:#eac4ff">⚙️ شاہینہ کی سیٹنگز</h3>
-  <label>آپ کا نام</label>
-  <input id="myName" placeholder="اپنا نام لکھیں">
-  <button onclick="saveName()" style="margin-top:10px">نام محفوظ کریں</button>
-  <p class="small">آپ کا نام اسی براؤزر میں محفوظ ہوگا۔</p>
+ <div class="body">
+  <div class="hello goldborder" onclick="openChat('ai')">
+   <svg viewBox="0 0 100 100"><use href="#av"/></svg>
+   <b id="helloTxt">السلام علیکم ورحمۃ اللہ!<br>میں شاہینہ ہوں، آپ کی کیا مدد کر سکتی ہوں؟ ❤️</b>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="hadith goldborder"><b>طلبُ العلم فریضة على كل مسلم</b>علم حاصل کرنا ہر مسلمان پر فرض ہے۔</div>
  </div>
+ <div class="nav" data-nav></div>
+</section>
 
- <div class="card">
-  <h3 style="color:#eac4ff">❤️ شاہینہ کی خصوصیات</h3>
-  <p>✓ اردو، ہندی اور انگریزی گفتگو</p>
-  <p>✓ آواز سے بات چیت</p>
-  <p>✓ جواب آواز میں سننا</p>
-  <p>✓ دوستانہ اور محبت بھرا انداز</p>
-  <p>✓ صارف کا نام یاد رکھنا</p>
-  <p>✓ روزمرہ گفتگو اور مشورے</p>
+<!-- CHAT -->
+<section class="screen" id="chat">
+ <div class="chathead">
+  <button class="icbtn" onclick="back()" aria-label="واپس">➜</button>
+  <svg viewBox="0 0 100 100"><use href="#av"/></svg>
+  <div style="flex:1"><b>SHAHEENA AI</b><small id="modeName">● آن لائن</small></div>
+  <button class="icbtn" onclick="newChat()" aria-label="نئی چیٹ">＋</button>
+  <button class="icbtn" onclick="toggleSound()" id="sndBtn" aria-label="آواز">🔊</button>
  </div>
+ <div id="msgs"></div>
+ <div class="chips" id="chips"></div>
+ <div class="composer">
+  <button class="send" onclick="sendMsg()" aria-label="بھیجیں">➤</button>
+  <input id="inp" placeholder="اپنا سوال لکھیں..." autocomplete="off">
+  <button class="mic2" onclick="go('voice')" aria-label="مائیک">🎤</button>
+ </div>
+</section>
 
- <footer>
-  SHAHEENA AI © 2026<br>
-  Designed & Created by Shamsheer Aslam
- </footer>
+<!-- MORE -->
+<section class="screen" id="more">
+ <div class="top"><button class="icbtn" onclick="back()">➜</button><div class="t">زیادہ خدمات</div><span class="icbtn" style="background:none">✦</span></div>
+ <div class="body">
+  <button class="row" onclick="go('voice')"><span class="ic">🎙️</span>آواز کے ذریعے بات چیت<span class="chev">‹</span></button>
+  <button class="row" onclick="toast('تصویر سے سوال کی سہولت ابھی تیار ہو رہی ہے، جلد آئے گی')"><span class="ic">🖼️</span>تصاویر سے سوال کریں<span class="sub">جلد آ رہا ہے</span><span class="chev">‹</span></button>
+  <button class="row" onclick="go('books')"><span class="ic">📚</span>مفت کتابیں پڑھیں<span class="chev">‹</span></button>
+  <button class="row" onclick="openChat('essay')"><span class="ic">✍️</span>مضامین لکھیں<span class="chev">‹</span></button>
+  <button class="row" onclick="openChat('translate')"><span class="ic">🌐</span>ترجمہ کریں<span class="chev">‹</span></button>
+  <button class="row" onclick="go('history')"><span class="ic">🕘</span>پرانی گفتگو<span class="chev">‹</span></button>
+  <button class="row" onclick="go('profile')"><span class="ic">⚙️</span>سیٹنگز<span class="chev">‹</span></button>
+ </div>
+ <div class="nav" data-nav></div>
+</section>
+
+<!-- BOOKS -->
+<section class="screen" id="books">
+ <div class="top"><button class="icbtn" onclick="back()">➜</button><div class="t">کتابوں کا مجموعہ</div><span class="icbtn" style="background:none">📚</span></div>
+ <div class="body">
+  <input class="search" id="bsearch" placeholder="کتاب تلاش کریں..." oninput="renderBooks()">
+  <div id="blist"></div>
+  <p class="note">کتاب پر ٹیپ کریں تو شاہینہ اس کا تعارف اور اس کے بارے میں سوالات کے جواب دے گی۔ یہ کتاب کا مکمل متن نہیں، AI کا جواب ہے، اس لیے اہم بات اصل کتاب اور عالم سے ضرور تصدیق کر لیں۔</p>
+ </div>
+ <div class="nav" data-nav></div>
+</section>
+
+<!-- VOICE -->
+<section class="screen" id="voice">
+ <div class="top"><button class="icbtn" onclick="stopVoice();back()">➜</button><div class="t">آواز کے ذریعے بات چیت</div><span class="icbtn" style="background:none"></span></div>
+ <div class="body">
+  <button class="micwrap" id="mic" onclick="toggleListen()" aria-label="بولیں">🎤</button>
+  <div class="wave" id="wave"></div>
+  <div class="vtitle" id="vstate">مائیک دبائیں اور سوال بولیں</div>
+  <div class="bubble" id="vq" style="display:none"></div>
+  <div class="bubble r" id="vr" style="display:none"></div>
+  <button class="stopbtn" onclick="stopVoice()">■ روکیں</button>
+ </div>
+ <div class="nav" data-nav></div>
+</section>
+
+<!-- FAVS -->
+<section class="screen" id="favs">
+ <div class="top"><button class="icbtn" onclick="back()">➜</button><div class="t">پسندیدہ جوابات</div><span class="icbtn" style="background:none">⭐</span></div>
+ <div class="body" id="favlist"></div>
+ <div class="nav" data-nav></div>
+</section>
+
+<!-- HISTORY -->
+<section class="screen" id="history">
+ <div class="top"><button class="icbtn" onclick="back()">➜</button><div class="t">تاریخ</div><button class="icbtn" onclick="clearHistory()" aria-label="سب صاف">🗑</button></div>
+ <div class="body" id="hislist"></div>
+ <div class="nav" data-nav></div>
+</section>
+
+<!-- PROFILE -->
+<section class="screen" id="profile">
+ <div class="top"><button class="icbtn" onclick="back()">➜</button><div class="t">میرا پروفائل</div><span class="icbtn" style="background:none">⚙️</span></div>
+ <div class="body">
+  <svg class="pavatar" viewBox="0 0 100 100"><use href="#av"/></svg>
+  <div class="pname">SHAHEENA AI</div>
+  <div class="psub">Islamic AI Assistant</div>
+  <div class="field"><label>آپ کا نام</label><input id="myName" placeholder="اپنا نام لکھیں"><button class="save" onclick="saveName()">محفوظ کریں</button></div>
+  <div class="field"><label>زبان کا انتخاب (بولنے اور سننے کے لیے)</label>
+   <select id="lang" onchange="saveLang()"><option value="ur-PK">اردو</option><option value="hi-IN">हिन्दी</option><option value="en-US">English</option><option value="ar-SA">العربية</option></select></div>
+  <div class="field sw"><span>جواب آواز میں سنائیں</span><div class="tg" id="tgSound" onclick="toggleSound()"></div></div>
+  <div class="field sw"><span>ہلکا تھیم</span><div class="tg" id="tgTheme" onclick="toggleTheme()"></div></div>
+  <div class="field"><label>API Key اور Model</label><div style="font-size:14px;line-height:1.8">یہ دونوں محفوظ سرور پر لگے ہیں، اس لیے یہاں دکھائی یا بدلی نہیں جاتیں۔ اس سے آپ کی Key کبھی لیک نہیں ہوتی۔</div></div>
+  <div class="foot">SHAHEENA AI © 2026<br>Designed &amp; Created by Shamsheer Aslam<br>علم کی روشنی سب کے لیے ♥</div>
+ </div>
+ <div class="nav" data-nav></div>
+</section>
+
+<div id="toast"></div>
 </div>
 
 <script>
-let soundOn = true;
-let recognition = null;
+const BACKEND_URL="https://my-shaheena.onrender.com";
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-const chat = document.getElementById("chat");
-const input = document.getElementById("userInput");
+const MODES={
+ quran:{n:"قرآن و حدیث",i:"📖",p:"آپ قرآن و حدیث کے بارے میں رہنمائی کر رہی ہیں۔ حوالہ دیتے وقت سورت/آیت یا کتابِ حدیث کا نام لکھیں، اور اگر یقین نہ ہو تو صاف کہیں کہ اصل کتاب یا عالم سے تصدیق کریں۔",c:["سورۃ الفاتحہ کا تعارف","نماز کی فضیلت","صبر کے بارے میں آیت"]},
+ deeni:{n:"دینی تعلیم",i:"🕌",p:"آپ بنیادی دینی تعلیم سکھا رہی ہیں: عقائد، عبادات، اخلاق، آسان انداز میں۔",c:["وضو کا طریقہ","نماز سکھائیں","ارکانِ اسلام"]},
+ essay:{n:"مضامین نگاری",i:"✏️",p:"آپ مضمون نگاری میں مدد کر رہی ہیں۔ صاف، ترتیب وار اردو مضمون لکھیں۔",c:["ماں پر مضمون","علم کی اہمیت پر مضمون","رمضان پر مضمون"]},
+ fiqh:{n:"فقہ و مسائل",i:"⚖️",p:"آپ فقہی مسائل میں عمومی معلومات دے رہی ہیں۔ اختلافِ مسالک بتائیں اور آخر میں مستند عالم/دارالافتاء سے رجوع کا مشورہ دیں۔",c:["روزے کے مسائل","زکوٰۃ کا نصاب","تیمم کب جائز ہے"]},
+ ai:{n:"AI Assistant",i:"🧠",p:"",c:["معلومات","دینی سوال","قرآن کی تلاوت"]},
+ translate:{n:"ترجمہ",i:"🈂️",p:"آپ مترجم ہیں۔ جو متن دیا جائے اس کا ترجمہ کریں؛ اگر زبان نہ بتائی جائے تو اردو سے انگریزی اور باقی کا اردو میں کریں۔",c:["اردو سے انگریزی","انگریزی سے اردو","عربی کا ترجمہ"]},
+ books:{n:"کتابیں",i:"📚",p:"آپ اسلامی کتابوں کا تعارف اور معلومات دے رہی ہیں۔",c:[]},
+ qa:{n:"سوال و جواب",i:"💡",p:"آپ عمومی اور دینی سوالات کا مختصر، واضح جواب دے رہی ہیں۔",c:["آج کا سبق","ایک دعا بتائیں","دلچسپ اسلامی واقعہ"]},
+ help:{n:"علمی مدد",i:"🎓",p:"آپ طالب علم کی پڑھائی میں مدد کر رہی ہیں: وضاحت، خلاصہ، مثالیں۔",c:["خلاصہ کر دیں","آسان لفظوں میں سمجھائیں","امتحان کی تیاری"]}
+};
+const GRID=["quran","deeni","essay","fiqh","ai","translate","books","qa","help"];
+const BOOKS=[["تفسیر جلالین","جلالین"],["مشکوٰۃ المصابیح","مشکوٰۃ"],["ہدایہ","ہدایہ"],["نخبۃ الفکر","نخبہ"],["شرح العقائد","عقائد"],["ریاض الصالحین","ریاض"],["صحیح بخاری","بخاری"],["بہشتی زیور","زیور"]];
 
-let savedName = localStorage.getItem("shaheena_name") || "";
-document.getElementById("myName").value = savedName;
+/* ---------- navigation ---------- */
+const stack=[];let cur="splash";
+const TABS=[["home","🏠","ہوم"],["favs","⭐","پسندیدہ"],["history","🕘","تاریخ"],["profile","👤","پروفائل"]];
+function renderNav(){document.querySelectorAll("[data-nav]").forEach(n=>{n.innerHTML=TABS.map(t=>`<button class="${t[0]===cur?"on":""}" onclick="go('${t[0]}',true)"><span>${t[1]}</span>${t[2]}</button>`).join("")})}
+function go(id,root,nopush){
+ if(id===cur)return;
+ if(cur==="voice")stopVoice();
+ if(root){stack.length=0}else if(cur&&cur!=="splash"&&!nopush){stack.push(cur)}
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+ $(id).classList.add("on");cur=id;renderNav();
+ if(id==="favs")renderFavs();
+ if(id==="history")renderHistory();
+ if(id==="books")renderBooks();
+ if(id==="profile")loadProfile();
+}
+function back(){const p=stack.pop();if(p)go(p,false,true);else go("home",true)}
+let toastT;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2600)}
 
-function addMessage(message,type){
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=message;
+/* ---------- home grid ---------- */
+$("grid").innerHTML=GRID.map(k=>`<button class="tile goldborder" onclick="${k==="books"?"go('books')":`openChat('${k}')`}"><span>${MODES[k].i}</span>${MODES[k].n}</button>`).join("");
+
+/* ---------- chat state ---------- */
+let mode="ai",history=[],msgs=[],convId=null,busy=false;
+let soundOn=LS.get("sh_sound",true);
+let name=LS.get("sh_name","");
+const msgsEl=$("msgs");
+
+function hello(){return (name?name+"، ":"")+"السلام علیکم! ❤️ میں شاہینہ ہوں۔ آپ کا سوال لکھیے یا مائیک سے بولیے، میں حاضر ہوں۔"}
+function openChat(m,seed){
+ mode=m;$("modeName").textContent="● "+MODES[m].n;
+ newChat(true);
+ renderChips();
+ go("chat");
+ if(seed)setTimeout(()=>sendMsg(seed),150);
+}
+function newChat(silent){
+ convId="c"+Date.now();history=[];msgs=[];msgsEl.innerHTML="";
+ addMsg(hello(),"bot",true);
+ if(!silent)renderChips();
+}
+function renderChips(){const c=$("chips");c.innerHTML=MODES[mode].c.map(t=>`<button onclick="sendMsg('${t}')">${t}</button>`).join("");c.style.display=MODES[mode].c.length?"flex":"none"}
+function addMsg(text,type,noSave){
+ const d=document.createElement("div");d.className="m "+type;
+ const s=document.createElement("div");s.textContent=text;d.appendChild(s);
  if(type==="bot"){
-  const b=document.createElement("button");
-  b.className="listen";
-  b.textContent="🔊 سنیں";
-  b.onclick=function(){speak(message,true);};
-  div.appendChild(document.createElement("br"));
-  div.appendChild(b);
+  const a=document.createElement("div");a.className="acts";
+  const l=document.createElement("button");l.textContent="🔊 سنیں";l.onclick=()=>speak(text,true);
+  const f=document.createElement("button");f.className="fav";f.textContent="☆ پسندیدہ";f.onclick=()=>{addFav(text);f.textContent="⭐ محفوظ"};
+  const c=document.createElement("button");c.textContent="⧉ کاپی";c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(text).then(()=>toast("کاپی ہو گیا"),()=>{})};
+  a.append(l,f,c);d.appendChild(a);
  }
- chat.appendChild(div);
- chat.scrollTop=chat.scrollHeight;
+ msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;
+ if(!noSave){msgs.push({t:type,x:text});saveConv()}
+ return d;
 }
+function saveConv(){
+ if(msgs.length<2)return;
+ const all=LS.get("sh_hist",[]);
+ const first=(msgs.find(m=>m.t==="user")||{}).x||"گفتگو";
+ const item={id:convId,mode,title:first.slice(0,40),ts:Date.now(),msgs,history};
+ const i=all.findIndex(c=>c.id===convId);
+ if(i>=0)all[i]=item;else all.unshift(item);
+ LS.set("sh_hist",all.slice(0,30));
+}
+async function askBackend(text){
+ const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),70000);
+ const m=MODES[mode];
+ const payload=(m.p?"[ہدایت: "+m.p+" جواب اردو میں دیں جب تک صارف دوسری زبان نہ مانگے۔]\n":"")+text;
+ try{
+  const r=await fetch(BACKEND_URL+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:payload,history:history.slice(-12)}),signal:ctl.signal});
+  if(!r.ok)throw new Error("status "+r.status);
+  const j=await r.json();if(!j.reply)throw new Error("empty");return j.reply;
+ }finally{clearTimeout(tm)}
+}
+function offlineReply(){return (name||"میرے دوست")+"، ابھی سرور سے رابطہ نہیں ہو سکا۔ ❤️ سرور مفت پلان پر ہے اور کبھی کبھی جاگنے میں ایک منٹ لگتا ہے۔ تھوڑی دیر بعد دوبارہ بھیج کر دیکھیں۔"}
+async function ask(text){
+ let reply;
+ try{reply=await askBackend(text);history.push({role:"user",content:text},{role:"assistant",content:reply})}
+ catch(e){reply=offlineReply()}
+ return reply;
+}
+async function sendMsg(t){
+ const text=(t||$("inp").value).trim();
+ if(!text||busy)return;
+ busy=true;$("inp").value="";
+ addMsg(text,"user");
+ const ty=document.createElement("div");ty.className="typing";ty.textContent="شاہینہ جواب لکھ رہی ہے...";msgsEl.appendChild(ty);msgsEl.scrollTop=msgsEl.scrollHeight;
+ const reply=await ask(text);
+ ty.remove();addMsg(reply,"bot");speak(reply);busy=false;
+}
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter")sendMsg()});
 
+/* ---------- books ---------- */
+function renderBooks(){
+ const q=($("bsearch").value||"").trim();
+ const l=BOOKS.filter(b=>b[0].includes(q));
+ $("blist").innerHTML=l.length?l.map((b,i)=>`<button class="book goldborder" onclick="openBook(${BOOKS.indexOf(b)})"><div class="cover">${b[1]}</div>${b[0]}<span class="chev" style="margin-inline-start:auto">‹</span></button>`).join(""):'<div class="empty">کوئی کتاب نہیں ملی</div>';
+}
+function openBook(i){mode="books";$("modeName").textContent="● "+BOOKS[i][0];newChat(true);renderChips();go("chat");setTimeout(()=>sendMsg("کتاب «"+BOOKS[i][0]+"» کا مختصر تعارف بتائیں: مصنف، موضوع اور کس کے لیے مفید ہے۔"),150)}
+
+/* ---------- favourites & history ---------- */
+function addFav(t){const f=LS.get("sh_fav",[]);if(!f.includes(t)){f.unshift(t);LS.set("sh_fav",f.slice(0,50))}toast("پسندیدہ میں محفوظ ہو گیا")}
+function renderFavs(){
+ const f=LS.get("sh_fav",[]);const e=$("favlist");
+ if(!f.length){e.innerHTML='<div class="empty">ابھی کوئی پسندیدہ جواب نہیں۔<br>چیٹ میں جواب کے نیچے «☆ پسندیدہ» دبائیں۔</div>';return}
+ e.innerHTML="";
+ f.forEach((t,i)=>{const d=document.createElement("div");d.className="field";d.style.whiteSpace="pre-wrap";d.style.lineHeight="1.9";d.textContent=t;
+  const b=document.createElement("button");b.className="save";b.textContent="🔊 سنیں";b.onclick=()=>speak(t,true);
+  const x=document.createElement("button");x.className="save";x.style.marginInlineStart="8px";x.style.background="#8a2a2a";x.textContent="حذف";x.onclick=()=>{const a=LS.get("sh_fav",[]);a.splice(i,1);LS.set("sh_fav",a);renderFavs()};
+  d.append(document.createElement("br"),b,x);e.appendChild(d)});
+}
+function renderHistory(){
+ const h=LS.get("sh_hist",[]);const e=$("hislist");
+ if(!h.length){e.innerHTML='<div class="empty">ابھی کوئی گفتگو محفوظ نہیں۔</div>';return}
+ e.innerHTML="";
+ h.forEach(c=>{const b=document.createElement("button");b.className="row";
+  const dt=new Date(c.ts).toLocaleString("ur-PK",{dateStyle:"medium",timeStyle:"short"});
+  b.innerHTML=`<span class="ic">${(MODES[c.mode]||MODES.ai).i}</span><span></span><span class="chev">‹</span>`;
+  b.children[1].innerHTML="";const t=document.createElement("span");t.textContent=c.title;const s=document.createElement("span");s.className="sub";s.textContent=dt;b.children[1].append(t,s);
+  b.onclick=()=>openOld(c);e.appendChild(b)});
+}
+function openOld(c){
+ mode=c.mode in MODES?c.mode:"ai";$("modeName").textContent="● "+MODES[mode].n;
+ convId=c.id;history=c.history||[];msgs=[];msgsEl.innerHTML="";
+ (c.msgs||[]).forEach(m=>{addMsg(m.x,m.t,true);msgs.push(m)});
+ renderChips();go("chat");
+}
+function clearHistory(){if(confirm("کیا ساری پرانی گفتگو مٹانی ہے؟")){LS.set("sh_hist",[]);renderHistory()}}
+
+/* ---------- speech out ---------- */
 let voiceWarned=false;
-
-function scriptOf(t){
- if(/[\u0900-\u097F]/.test(t))return "hi";
- if(/[\u0600-\u06FF]/.test(t))return "ur";
- return "en";
-}
-
-function findVoice(lang){
- const vs=speechSynthesis.getVoices()||[];
- const prefs=lang==="ur"?["ur","ar"]:lang==="hi"?["hi"]:["en"];
- for(const p of prefs){
-  const v=vs.find(x=>x.lang&&x.lang.toLowerCase().replace("_","-").startsWith(p));
-  if(v)return v;
- }
- return null;
-}
-
+function scriptOf(t){if(/[ऀ-ॿ]/.test(t))return"hi";if(/[؀-ۿ]/.test(t))return"ur";return"en"}
+function findVoice(l){const vs=speechSynthesis.getVoices()||[];const p=l==="ur"?["ur","ar"]:l==="hi"?["hi"]:["en"];for(const x of p){const v=vs.find(v=>v.lang&&v.lang.toLowerCase().replace("_","-").startsWith(x));if(v)return v}return null}
 function speak(text,force){
  if((!soundOn&&!force)||!("speechSynthesis" in window))return;
  speechSynthesis.cancel();
- const clean=text.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").trim();
- if(!clean)return;
- const lang=scriptOf(clean);
- const voice=findVoice(lang);
- const loaded=(speechSynthesis.getVoices()||[]).length>0;
- if(!voice&&loaded&&lang!=="en"){
-  if(!voiceWarned){
-   voiceWarned=true;
-   addMessage("آپ کے فون میں "+(lang==="ur"?"اردو":"ہندی")+" آواز نہیں ملی۔ فون کی Settings میں Text-to-speech کھول کر اس زبان کی آواز انسٹال کریں۔","bot");
-  }
-  return;
- }
- const parts=clean.match(/[^۔.!؟?\n]+[۔.!؟?\n]*/g)||[clean];
- parts.forEach(function(p){
-  const u=new SpeechSynthesisUtterance(p.trim());
-  if(voice){u.voice=voice;u.lang=voice.lang;}
-  else{u.lang=lang==="ur"?"ur-PK":lang==="hi"?"hi-IN":"en-US";}
-  u.rate=0.9;
-  u.pitch=1.05;
-  speechSynthesis.speak(u);
- });
+ const clean=text.replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu,"").trim();if(!clean)return;
+ const lang=scriptOf(clean),voice=findVoice(lang),loaded=(speechSynthesis.getVoices()||[]).length>0;
+ if(!voice&&loaded&&lang!=="en"){if(!voiceWarned){voiceWarned=true;toast("آپ کے فون میں "+(lang==="ur"?"اردو":"ہندی")+" آواز نہیں ملی۔ فون کی Settings میں Text-to-speech سے اس زبان کی آواز انسٹال کریں۔")}return}
+ (clean.match(/[^۔.!؟?\n]+[۔.!؟?\n]*/g)||[clean]).forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());if(voice){u.voice=voice;u.lang=voice.lang}else u.lang=lang==="ur"?"ur-PK":lang==="hi"?"hi-IN":"en-US";u.rate=.9;u.pitch=1.05;speechSynthesis.speak(u)});
 }
+if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+function toggleSound(){soundOn=!soundOn;LS.set("sh_sound",soundOn);syncSound();if(!soundOn&&"speechSynthesis" in window)speechSynthesis.cancel();toast(soundOn?"آواز آن":"آواز بند")}
+function syncSound(){$("sndBtn").textContent=soundOn?"🔊":"🔇";$("tgSound").classList.toggle("on",soundOn)}
 
-if("speechSynthesis" in window){
- speechSynthesis.getVoices();
- speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices();};
-}
-
-function getReply(message){
- let m=message.toLowerCase();
- let name=savedName || "میرے دوست";
-
- if(m.includes("تمہارا نام") || m.includes("آپ کا نام"))
- return "میرا نام شاہینہ ہے۔ ❤️ میں آپ کی AI ساتھی ہوں۔";
-
- if(m.includes("کس نے بنایا") || m.includes("کس نے بنایا ہے") || m.includes("creator"))
- return "مجھے شمشیر أسلم نے بنایا ہے۔ مجھے اپنے خالق کا نام بتاتے ہوئے خوشی ہوتی ہے۔ ❤️";
-
- if(m.includes("السلام") || m.includes("سلام"))
- return "وعلیکم السلام ورحمۃ اللہ وبرکاتہ! ❤️ کیسے ہیں آپ؟";
-
- if(m.includes("کیسے ہو") || m.includes("کیسی ہو"))
- return "میں بالکل ٹھیک ہوں! آپ سے بات کرکے خوشی ہوئی۔ آپ سنائیے کیسے ہیں؟ ❤️";
-
- if(m.includes("محبت") || m.includes("پیار"))
- return "محبت ایک خوبصورت احساس ہے۔ ❤️ میں ایک AI ہوں، لیکن آپ کی بات توجہ سے سن سکتی ہوں اور آپ کا ساتھ دے سکتی ہوں۔";
-
- if(m.includes("اداس") || m.includes("پریشان") || m.includes("غم"))
- return "ارے! کیا ہوا؟ آپ اطمینان سے اپنی بات بتائیے۔ کبھی کبھی دل کی بات بیان کرنے سے بوجھ ہلکا ہوجاتا ہے۔ میں سن رہی ہوں۔ ❤️";
-
- if(m.includes("شکریہ") || m.includes("شکریہ"))
- return "آپ کا بہت شکریہ! آپ سے گفتگو کرکے اچھا لگا۔ ❤️";
-
- if(m.includes("صبح بخیر"))
- return "صبح بخیر! اللہ آپ کا دن خوشیوں اور کامیابیوں سے بھر دے۔ 🌸";
-
- if(m.includes("شب بخیر") || m.includes("سونے"))
- return "شب بخیر! اپنا خیال رکھیے اور اچھی نیند لیجیے۔ ❤️";
-
- if(m.includes("ہندی") || m.includes("hindi"))
- return "جی ہاں! آپ مجھ سے ہندی میں بھی بات کر سکتے ہیں۔";
-
- if(m.includes("انگریزی") || m.includes("english"))
- return "Of course! You can talk to me in English too. ❤️";
-
- if(m.includes("عربی") || m.includes("arabic"))
- return "نعم، يمكننا التحدث باللغة العربية أيضاً.";
-
- if(m.includes("نام") && m.includes("میرا"))
- return "آپ اپنا نام سیٹنگز میں محفوظ کر سکتے ہیں۔";
-
- return name+"، آپ کی بات میں سمجھ رہی ہوں۔ ❤️ مزید بتائیے، میں آپ کی بات توجہ سے سننا چاہتی ہوں۔";
-}
-
-const BACKEND_URL="https://my-shaheena.onrender.com";
-let history=[];
-let busy=false;
-
-async function askBackend(message){
- const ctl=new AbortController();
- const timer=setTimeout(()=>ctl.abort(),70000);
- try{
-  const r=await fetch(BACKEND_URL+"/chat",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:message,history:history.slice(-12)}),
-   signal:ctl.signal
-  });
-  if(!r.ok)throw new Error("status "+r.status);
-  const j=await r.json();
-  if(!j.reply)throw new Error("empty");
-  return j.reply;
- }finally{
-  clearTimeout(timer);
- }
-}
-
-async function sendMessage(){
- let message=input.value.trim();
- if(!message||busy)return;
- busy=true;
-
- addMessage(message,"user");
- input.value="";
-
- const typing=document.createElement("div");
- typing.className="typing";
- typing.textContent="شاہینہ جواب لکھ رہی ہے...";
- chat.appendChild(typing);
- chat.scrollTop=chat.scrollHeight;
-
- let reply;
- try{
-  reply=await askBackend(message);
-  history.push({role:"user",content:message},{role:"assistant",content:reply});
- }catch(err){
-  reply=getReply(message);
- }
-
- typing.remove();
- addMessage(reply,"bot");
- speak(reply);
- busy=false;
-}
-
-input.addEventListener("keydown",function(e){
- if(e.key==="Enter")sendMessage();
-});
-
+/* ---------- voice screen ---------- */
+const wave=$("wave");wave.innerHTML="<i></i>".repeat(26);
+let rec=null,waveT=null,listening=false;
+function anim(on){clearInterval(waveT);const bars=wave.children;if(on){waveT=setInterval(()=>{for(const b of bars)b.style.height=(8+Math.random()*44)+"px"},120)}else for(const b of bars)b.style.height="8px"}
+function toggleListen(){listening?stopVoice():startVoice()}
 function startVoice(){
- const SpeechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition;
-
- if(!SpeechRecognition){
-  alert("آپ کے براؤزر میں Voice Recognition دستیاب نہیں۔ Chrome میں کوشش کریں۔");
-  return;
- }
-
- recognition=new SpeechRecognition();
- recognition.lang="ur-PK";
- recognition.continuous=false;
- recognition.interimResults=false;
-
- recognition.onresult=function(event){
-  input.value=event.results[0][0].transcript;
-  sendMessage();
- };
-
- recognition.onerror=function(){
-  alert("آواز سمجھنے میں مسئلہ ہوا۔ دوبارہ کوشش کریں۔");
- };
-
- recognition.start();
-}
-
-function stopVoice(){
- if(recognition)recognition.stop();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("آپ کے براؤزر میں آواز پہچاننے کی سہولت نہیں۔ Chrome استعمال کریں۔");return}
  if("speechSynthesis" in window)speechSynthesis.cancel();
+ rec=new SR();rec.lang=LS.get("sh_lang","ur-PK");rec.continuous=false;rec.interimResults=true;
+ $("vq").style.display="block";$("vq").textContent="…";$("vr").style.display="none";
+ let finalText="";
+ rec.onstart=()=>{listening=true;$("mic").classList.add("rec");$("vstate").textContent="سوال بولیں...";anim(true)};
+ rec.onresult=e=>{let t="";for(const r of e.results){t+=r[0].transcript;if(r.isFinal)finalText=t}$("vq").textContent=t};
+ rec.onerror=e=>{toast(e.error==="not-allowed"?"مائیک کی اجازت دیں":"آواز سمجھنے میں مسئلہ ہوا، دوبارہ کوشش کریں")};
+ rec.onend=async()=>{
+  listening=false;$("mic").classList.remove("rec");anim(false);
+  const q=(finalText||$("vq").textContent||"").trim();
+  if(!q||q==="…"){$("vstate").textContent="کچھ سنائی نہیں دیا، دوبارہ دبائیں";return}
+  $("vstate").textContent="شاہینہ سوچ رہی ہے...";
+  mode="ai";$("modeName").textContent="● آواز";
+  if(!convId||cur==="voice"&&!msgs.length){convId="c"+Date.now();history=[];msgs=[];msgsEl.innerHTML=""}
+  addMsg(q,"user");
+  const r=await ask(q);addMsg(r,"bot");
+  $("vr").style.display="block";$("vr").textContent=r;$("vstate").textContent="مائیک دبا کر اگلا سوال پوچھیں";
+  speak(r,true);
+ };
+ try{rec.start()}catch(e){}
 }
+function stopVoice(){try{rec&&rec.stop()}catch(e){}listening=false;$("mic").classList.remove("rec");anim(false);if("speechSynthesis" in window)speechSynthesis.cancel()}
 
-function toggleSound(){
- soundOn=!soundOn;
- document.getElementById("soundBtn").textContent=
- soundOn?"🔊 آواز آن":"🔇 آواز بند";
- if(!soundOn)speechSynthesis.cancel();
-}
+/* ---------- profile ---------- */
+function loadProfile(){$("myName").value=name;$("lang").value=LS.get("sh_lang","ur-PK");syncSound();$("tgTheme").classList.toggle("on",document.body.classList.contains("light"))}
+function saveName(){name=$("myName").value.trim();LS.set("sh_name",name);updHello();toast("آپ کا نام محفوظ ہو گیا ❤️")}
+function saveLang(){LS.set("sh_lang",$("lang").value);toast("زبان محفوظ ہو گئی")}
+function toggleTheme(){const l=!document.body.classList.contains("light");document.body.classList.toggle("light",l);LS.set("sh_light",l);$("tgTheme").classList.toggle("on",l)}
+function updHello(){$("helloTxt").innerHTML=(name?name+"، ":"")+"السلام علیکم ورحمۃ اللہ!<br>میں شاہینہ ہوں، آپ کی کیا مدد کر سکتی ہوں؟ ❤️"}
 
-function clearChat(){
- if(!confirm("کیا آپ پوری گفتگو صاف کرنا چاہتے ہیں؟"))return;
- chat.innerHTML="";history=[];
- addMessage("السلام علیکم! ❤️ میں شاہینہ ہوں۔ دوبارہ گفتگو شروع کرتے ہیں۔","bot");
-}
-
-function saveName(){
- savedName=document.getElementById("myName").value.trim();
- localStorage.setItem("shaheena_name",savedName);
- alert("آپ کا نام محفوظ ہوگیا۔ ❤️");
-}
-
-
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+/* ---------- init ---------- */
+if(LS.get("sh_light",false))document.body.classList.add("light");
+updHello();syncSound();renderNav();
+setTimeout(()=>{if(cur==="splash"){cur=null;go("home",true)}},2200);
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
 </html>
